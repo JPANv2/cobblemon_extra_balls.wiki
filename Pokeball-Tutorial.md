@@ -213,7 +213,7 @@ Afterwards, you need to register the model in the "Poser" array. This must be do
 ```
 Replacing PokeBallModel with your java/Kotlin representation of the model if you want. PokeBallModel is used for pokeballs, AncientPokeBallModel for ancient variant balls. Both are very similar, with only some different animations. There is also one for BeastBall.
 
-You should call the above inside a Client event on enter server or Logging in, to make sure the client has that information and can render your ball.
+You should call the above inside a mixin that tails CobblemonClient.reloadCodedAssets, so it will load after the cobblemon models and every time the resource packs are reloaded, so it can render your ball model.
 
 # Conclusions
 There is much that can be done with just this information, but feel free to look through my repository for clarification and inspiration for new balls.
